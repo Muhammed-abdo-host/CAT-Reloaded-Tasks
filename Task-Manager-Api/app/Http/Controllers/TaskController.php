@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\IndexTaskRequest;
 use App\Http\Requests\StoreTaskRequest;
 use App\Models\Task;
 use Illuminate\Http\JsonResponse;
@@ -14,5 +15,15 @@ class TaskController extends Controller
     {
         $task = Task::create($request->validated());
         return response()->json($task,201);
+    }
+
+    public function index(IndexTaskRequest $request): JsonResponse
+    {
+        $tasks = Task::query()->when(
+            $request->validated('status'),
+            fn($query, $status) =>$query->where('status',$status)
+        )->latest('id')
+        ->get();
+        return response()->json($tasks);
     }
 }
