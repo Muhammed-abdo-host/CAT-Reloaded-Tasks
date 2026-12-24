@@ -11,3 +11,5 @@ Route::get('/user', function (Request $request) {
 
 Route::post('/tasks',[TaskController::class,'store']);
 Route::get('/tasks',[TaskController::class,'index']);
+Route::patch('/tasks/{task}',[TaskController::class,'update'])->whereNumber('task');
+Route::delete('/tasks/{task}',[TaskController::class,'destroy'])->whereNumber('task');
