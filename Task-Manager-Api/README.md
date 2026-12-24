@@ -1,4 +1,4 @@
-# Task 1 Manager API
+# Task 1 Task-Manager-API
 
 A small REST API for managing tasks, built with Laravel and MySQL.
 
@@ -6,13 +6,6 @@ A small REST API for managing tasks, built with Laravel and MySQL.
 - PHP 8.3+
 - Composer
 - MySQL
-
-## Setup
-```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-```
 
 Create the databases and user:
 ```sql
